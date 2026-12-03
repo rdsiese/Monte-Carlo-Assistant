@@ -6,20 +6,18 @@ To get started, attach the file `MC_Assistant.md` to the chat (nothing else is n
 Follow the instructions in the attached file MC_Assistant.md for this whole conversation.
 ```
 
-If you paste the text of an exercise, the assistant will not solve it: it will ask you which are the Assumptions and their distributions, which are the Forecasts and how many scenarios to run (you don't need to give the formulas; it takes them from the text). The assistant will ask you to describe your problem. Unlike the cases, there are no ready-made prompts: **you** build the model. Tell the assistant:
+If you paste the text of an exercise, the assistant will not solve it: it will ask you which are the Assumptions and their distributions, which are the Forecasts and how many scenarios to run (you don't need to give the formulas; it takes them from the text). The assistant will ask you to describe your problem. Unlike the cases, there are no ready-made prompts: you build the model. Tell the assistant:
 
 1. **Assumptions** (uncertain inputs) and their distributions, e.g. `Price is Uniform(18, 23)`, `Demand is Triangular(1000, 4000, 5000)`.
-2. **Fixed inputs** with their values (and which ones are decision variables you may change).
-3. **How the Forecast is calculated** from the inputs (a formula in words or symbols). Conditions are fine: `if there is a recession, ...`.
-4. **Number of scenarios** (10,000 if you don't say).
-5. **What you want to see**: statistics and chart, a probability, a confidence interval, etc.
+2. **Forecasts**: What variable(s) should be used as Forecast(s).
+3. **Number of scenarios** (10,000 if you don't say).
 
 ## Example (Question 1)
 
 ```
-Assumptions: Price ~ Uniform(18, 23) euros/ton. Maintenance ~ Triangular(1, 3, 4) euros/ton.
-Fixed: Tons = 150,000; Raw materials = 10 per ton; Operating cost = 2.5 per ton.
-Forecast: Gross profit = (Price - Raw materials - Operating cost - Maintenance) x Tons.
+Assumptions: Price ~ Uniform(18, 23) euros/ton. Maintenance = Triangular(1, 3, 4) euros/ton.
+Yearly return is triangular with minimum 2000, likeliest 3000, maximum 7000.
+Forecast is NPV.
 Run 10,000 scenarios.
 ```
 
